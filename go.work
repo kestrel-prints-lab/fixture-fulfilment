@@ -1,0 +1,14 @@
+go 1.23
+
+use (
+	./pkg/shipkit
+	./services/carriers
+	./services/label-render
+	./services/packaging
+	./services/partner-gw
+	./services/print-queue
+	./services/returns
+	./services/shipping
+	./services/tracking
+	./services/warehouse
+)

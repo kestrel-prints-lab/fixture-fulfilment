@@ -1,0 +1,88 @@
+# Builds every fulfilment service through the reusable workflow build-go.yml,
+# each job passing a LITERAL `service` input.
+# Generated from testenv/topology/topology.yaml by testenv/topology/generate.js. Do not edit by hand.
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  print-queue:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: print-queue
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  warehouse:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: warehouse
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  label-render:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: label-render
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  shipping:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: shipping
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  carriers:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: carriers
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  tracking:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: tracking
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  returns:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: returns
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  packaging:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: packaging
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+  partner-gw:
+    uses: ./.github/workflows/build-go.yml
+    with:
+      service: partner-gw
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
